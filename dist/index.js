@@ -73706,7 +73706,8 @@ const createAttestation = async (subjects, predicate, opts) => {
         predicateType: predicate.type,
         predicate: predicate.params,
         sigstore: opts.sigstoreInstance,
-        token: opts.githubToken
+        token: opts.githubToken,
+        skipWrite: opts.skipWrite
     });
     const result = attestation;
     if (subjects.length === 1 && opts.pushToRegistry) {
@@ -73800,6 +73801,7 @@ const inputs = {
     predicatePath: core.getInput('predicate-path'),
     pushToRegistry: core.getBooleanInput('push-to-registry'),
     showSummary: core.getBooleanInput('show-summary'),
+    skipWrite: core.getBooleanInput('skip-write'),
     githubToken: core.getInput('github-token'),
     // undocumented -- not part of public interface
     privateSigning: ['true', 'True', 'TRUE', '1'].includes(core.getInput('private-signing'))
@@ -73899,7 +73901,8 @@ async function run(inputs) {
         const att = await (0, attest_1.createAttestation)(subjects, predicate, {
             sigstoreInstance,
             pushToRegistry: inputs.pushToRegistry,
-            githubToken: inputs.githubToken
+            githubToken: inputs.githubToken,
+            skipWrite: inputs.skipWrite
         });
         logAttestation(subjects, att, sigstoreInstance);
         // Write attestation bundle to output file
